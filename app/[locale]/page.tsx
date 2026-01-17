@@ -1,193 +1,124 @@
+"use client";
 import Image from "next/image";
 import Link from "next/link";
+import { useState, useEffect } from "react";
 
 export default function Home() {
   const destinations = [
-    { name: "Chiang Mai", image: "/img/shutterstock_249672346.jpg", description: "Northern Thailand's cultural capital." },
-    { name: "Phuket", image: "/img/shutterstock_249672346.jpg", description: "Beautiful beaches and vibrant nightlife." },
-    { name: "Bangkok", image: "/img/shutterstock_249672346.jpg", description: "Bustling metropolis with rich history." },
-    { name: "Pai", image: "/img/shutterstock_249672346.jpg", description: "Laid-back town in the mountains." },
+    { name: "Mueang Chiang Mai", image: "/Maps/CNX2.png", description: "The cultural and historic center of Northern Thailand." },
+    { name: "Hang Dong", image: "/Maps/CNX3.png", description: "Peaceful countryside known for crafts and mountain views." },
+    { name: "Mae Rim", image: "/Maps/CNX.png", description: "Scenic district of waterfalls, nature, and adventure spots." },
+    { name: "Chiang Dao", image: "/Maps/CNX2.png", description: "Mountain paradise with caves and serene natural beauty." },
   ];
 
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  const nextSlide = () => setCurrentIndex((prev) => (prev + 1) % destinations.length);
+  const prevSlide = () => setCurrentIndex((prev) => (prev - 1 + destinations.length) % destinations.length);
+
+  useEffect(() => {
+    const timer = setInterval(() => nextSlide(), 6000);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
-    <div className="relative">
-      {/* Hero Section */}
-      <div className="relative h-screen flex items-center justify-center">
+    <div className="relative w-full min-h-screen overflow-hidden text-white flex flex-col">
+      {/* Background Image (fixed to cover full screen, even beyond layout) */}
+      <div className="fixed inset-0 -z-10">
         <Image
-          src="/img/shutterstock_249672346.jpg" // Using the previous background image as a placeholder
+          src="/img/shutterstock_249672346.jpg"
           alt="Hero Background"
-          layout="fill"
-          objectFit="cover"
+          fill
+          className="object-cover object-center opacity-70"
+          priority
           quality={100}
-          className="z-0"
         />
-        <div className="absolute inset-0 bg-black opacity-50 z-10"></div> {/* Overlay for better text readability */}
-        <div className="z-20 text-center text-white p-4">
-          <h1 className="text-5xl font-bold mb-4">Discover Your Next Adventure</h1>
-          <p className="text-xl mb-8">Explore amazing destinations and plan your perfect trip.</p>
-          <div className="flex justify-center mb-8">
-            <input
-              type="text"
-              placeholder="Search destinations..."
-              className="p-3 rounded-l-lg w-full max-w-md text-gray-800 focus:outline-none"
-            />
-            <button className="bg-blue-600 hover:bg-blue-700 text-white p-3 rounded-r-lg">
-              Search
-            </button>
-          </div>
-          <Link href="/products" passHref>
-            <button className="bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-8 rounded-full shadow-lg transition duration-300">
-              Explore Destinations
-            </button>
-          </Link>
-        </div>
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent"></div>
       </div>
 
-      {/* Destination Showcase */}
-      <section className="container mx-auto py-16 px-4">
-        <h2 className="text-4xl font-bold text-center mb-12 text-gray-800">Popular Destinations</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {destinations.map((destination, index) => (
-            <div key={index} className="bg-white rounded-lg shadow-lg overflow-hidden transform transition duration-300 hover:scale-105">
-              <Image
-                src={destination.image}
-                alt={destination.name}
-                width={400}
-                height={250}
-                objectFit="cover"
-                className="w-full h-48"
-              />
-              <div className="p-6">
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">{destination.name}</h3>
-                <p className="text-gray-700">{destination.description}</p>
-                <Link href={`/destinations/${destination.name.toLowerCase().replace(/\s/g, '-')}`} passHref>
-                  <button className="mt-4 inline-block bg-blue-500 hover:bg-blue-600 text-white text-sm font-bold py-2 px-4 rounded-full transition duration-300">
-                    View Details
-                  </button>
-                </Link>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Map Teaser Section */}
-      <section className="bg-gray-100 py-16 px-4">
-        <div className="container mx-auto text-center">
-          <h2 className="text-4xl font-bold mb-8 text-gray-800">Explore Our Interactive Map</h2>
-          <p className="text-lg text-gray-700 mb-12 max-w-2xl mx-auto">
-            Discover hidden gems and plan your routes with our comprehensive interactive map.
+      {/* Content */}
+      <div className="relative z-20 flex flex-col min-h-screen flex-grow justify-center items-center px-6 sm:px-10 py-10 md:py-16">
+        {/* Hero Section */}
+        <div className="flex flex-col justify-center flex-grow max-w-3xl space-y-6 animate-fadeIn">
+          <h1 className="text-5xl sm:text-6xl md:text-8xl font-extrabold drop-shadow-2xl leading-tight tracking-tight">
+            {destinations[currentIndex].name.toUpperCase()}
+          </h1>
+          <p className="text-base sm:text-lg md:text-xl text-gray-200 max-w-2xl leading-relaxed">
+            {destinations[currentIndex].description}
           </p>
-          <div className="relative w-full max-w-4xl mx-auto rounded-lg shadow-xl overflow-hidden mb-12">
-            <Image
-              src="/Maps/CNX.png" // Static map image
-              alt="Chiang Mai Map Preview"
-              width={1000}
-              height={600}
-              layout="responsive"
-              objectFit="cover"
-            />
-          </div>
           <Link href="/maps" passHref>
-            <button className="bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-10 rounded-full shadow-lg transition duration-300 text-lg">
-              Go to Interactive Map
+            <button className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-full shadow-lg flex items-center space-x-2 transition-transform duration-300 hover:scale-105 w-fit">
+              <span>Explore</span>
+              <svg
+                className="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
             </button>
           </Link>
         </div>
-      </section>
 
-      {/* Testimonials Section */}
-      <section className="py-16 px-4">
-        <div className="container mx-auto">
-          <h2 className="text-4xl font-bold text-center mb-12 text-gray-800">What Our Travelers Say</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div className="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition duration-300">
-              <p className="text-gray-700 italic mb-4">"This website made planning our trip so easy and enjoyable! The destination recommendations were spot on."</p>
-              <p className="text-gray-900 font-semibold">- Jane Doe, Adventure Seeker</p>
+        {/* Carousel */}
+        <div className="flex items-end justify-between w-full mt-8 md:mt-0">
+          <div className="hidden md:flex flex-col items-center space-y-3">
+            {destinations.map((_, i) => (
+              <div
+                key={i}
+                className={`w-3 h-3 rounded-full border border-white transition-all ${
+                  i === currentIndex ? "bg-white opacity-100 scale-110" : "bg-white/30"
+                }`}
+              ></div>
+            ))}
+          </div>
+
+          <div className="flex items-center w-full md:w-auto justify-between md:space-x-4">
+            <div className="hidden md:flex space-x-2">
+              <button
+                onClick={prevSlide}
+                className="p-3 rounded-full bg-white/20 hover:bg-white/40 transition-all duration-300 hover:scale-110"
+              >
+                <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+              <button
+                onClick={nextSlide}
+                className="p-3 rounded-full bg-white/20 hover:bg-white/40 transition-all duration-300 hover:scale-110"
+              >
+                <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
             </div>
-            <div className="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition duration-300">
-              <p className="text-gray-700 italic mb-4">"The interactive map was a game-changer. We found so many amazing places we would have missed otherwise."</p>
-              <p className="text-gray-900 font-semibold">- John Smith, Avid Traveler</p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition duration-300">
-              <p className="text-gray-700 italic mb-4">"A truly unique and inspiring platform. I'm already planning my next journey with them!"</p>
-              <p className="text-gray-900 font-semibold">- Emily White, Wanderlust</p>
+
+            <div className="flex space-x-4 overflow-x-auto md:overflow-hidden scrollbar-hide snap-x snap-mandatory">
+              {destinations.map((dest, i) => (
+                <div
+                  key={i}
+                  className={`relative min-w-[10rem] sm:min-w-[12rem] md:w-48 md:h-64 lg:w-56 lg:h-72 rounded-xl overflow-hidden shadow-lg group transition-all duration-500 snap-center ${
+                    i === currentIndex ? "scale-105 opacity-100" : "scale-95 opacity-70"
+                  }`}
+                >
+                  <Image
+                    src={dest.image}
+                    alt={dest.name}
+                    fill
+                    className="object-cover transition-transform duration-500 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent"></div>
+                  <p className="absolute bottom-4 left-4 text-white font-semibold text-sm drop-shadow-md">
+                    {dest.name}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </div>
-      </section>
-
-      {/* Blog/Guide Section */}
-      <section className="bg-gray-100 py-16 px-4">
-        <div className="container mx-auto">
-          <h2 className="text-4xl font-bold text-center mb-12 text-gray-800">Travel Guides & Blog</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div className="bg-white rounded-lg shadow-md overflow-hidden transform transition duration-300 hover:scale-105">
-              <Image
-                src="/img/shutterstock_249672346.jpg"
-                alt="Blog Post 1"
-                width={400}
-                height={250}
-                objectFit="cover"
-                className="w-full h-48"
-              />
-              <div className="p-6">
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">Top 10 Must-Visit Places in Thailand</h3>
-                <p className="text-gray-700 text-sm mb-4">Discover the best of Thailand, from bustling cities to serene beaches.</p>
-                <Link href="/blog/top-10-thailand" passHref>
-                  <button className="text-blue-600 hover:text-blue-800 font-semibold text-sm">Read More &rarr;</button>
-                </Link>
-              </div>
-            </div>
-            <div className="bg-white rounded-lg shadow-md overflow-hidden transform transition duration-300 hover:scale-105">
-              <Image
-                src="/img/shutterstock_249672346.jpg"
-                alt="Blog Post 2"
-                width={400}
-                height={250}
-                objectFit="cover"
-                className="w-full h-48"
-              />
-              <div className="p-6">
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">A Backpacker's Guide to Southeast Asia</h3>
-                <p className="text-gray-700 text-sm mb-4">Tips and tricks for an unforgettable journey through Southeast Asia.</p>
-                <Link href="/blog/backpackers-guide" passHref>
-                  <button className="text-blue-600 hover:text-blue-800 font-semibold text-sm">Read More &rarr;</button>
-                </Link>
-              </div>
-            </div>
-            <div className="bg-white rounded-lg shadow-md overflow-hidden transform transition duration-300 hover:scale-105">
-              <Image
-                src="/img/shutterstock_249672346.jpg"
-                alt="Blog Post 3"
-                width={400}
-                height={250}
-                objectFit="cover"
-                className="w-full h-48"
-              />
-              <div className="p-6">
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">Hidden Beaches of Southern Thailand</h3>
-                <p className="text-gray-700 text-sm mb-4">Escape the crowds and find your perfect paradise on these secluded beaches.</p>
-                <Link href="/blog/hidden-beaches" passHref>
-                  <button className="text-blue-600 hover:text-blue-800 font-semibold text-sm">Read More &rarr;</button>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="bg-gray-800 text-white py-8 px-4">
-        <div className="container mx-auto text-center">
-          <p>&copy; 2023 TravelApp. All rights reserved.</p>
-          <div className="flex justify-center space-x-4 mt-4">
-            <Link href="/about" className="hover:text-blue-400">About Us</Link>
-            <Link href="/contact" className="hover:text-blue-400">Contact</Link>
-            <Link href="/privacy" className="hover:text-blue-400">Privacy Policy</Link>
-          </div>
-        </div>
-      </footer>
+      </div>
     </div>
   );
 }

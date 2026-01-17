@@ -213,7 +213,7 @@ export default function Navigation() {
                     <Link
                       key={l.code}
                       href={switchLocale(l.code)}
-                      onClick={() => setIsMenuOpen(false)}
+                      onClick={() => setIsLangOpen(false)}
                       className={`text-center py-2 rounded-lg text-sm font-medium transition border shadow-sm ${
                          pathname.includes(`/${l.code}`) 
                          // ปรับสีปุ่มที่เลือกให้ดูใสๆ
