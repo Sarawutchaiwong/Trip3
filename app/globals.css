@@ -5,6 +5,12 @@
   --foreground: #171717;
 }
 
+.home-background {
+  background-image: url("/img/shutterstock_249672346.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

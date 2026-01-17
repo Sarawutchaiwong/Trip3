@@ -41,9 +41,9 @@ export default async function LocaleLayout({
   }
 
   return (
-    <html lang={locale}>
+    <html lang={locale} className="h-full">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-gradient-to-r from-blue-200 to-cyan-200 text-gray-900`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen home-background text-gray-900`}
       >
         <NextIntlClientProvider locale={locale} messages={messages}>
           <Navigation />
