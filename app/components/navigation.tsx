@@ -13,19 +13,17 @@ const kanit = Kanit({
   display: 'swap'
 })
 
-type HomeItem = {
-  logo: string | null
-}
+
 
 export default function Navigation() {
   const t = useTranslations('Nav')
   const pathname = usePathname()
 
-  const [, setHome] = useState<HomeItem[]>([])
+
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const [isClient, setIsClient] = useState(false)
-  const [logoSrc, setLogoSrc] = useState<string>('')
+
   const [isLangOpen, setIsLangOpen] = useState(false)
   
   const [isMobile, setIsMobile] = useState(false)
@@ -46,8 +44,6 @@ export default function Navigation() {
 
   useEffect(() => {
     setIsClient(true)
-    const cached = localStorage.getItem('navbar_logo_src')
-    if (cached) setLogoSrc(cached)
     
     const handleResize = () => setIsMobile(window.innerWidth < 768)
     handleResize()
@@ -106,13 +102,7 @@ export default function Navigation() {
           {/* LEFT : LOGO */}
           <div className="flex items-center flex-shrink-0">
             <Link href="/" className="flex items-center" onClick={() => setIsMenuOpen(false)}>
-              {logoSrc ? (
-                <Image src={logoSrc} alt="logo" width={40} height={40} className="object-contain drop-shadow-sm" />
-              ) : (
-                <div className="bg-blue-600 h-8 w-24 flex items-center justify-center rounded shadow-sm">
-                  <span className="text-white font-bold text-xs">LOGO</span>
-                </div>
-              )}
+              <Image src={"/img/logo.jpg"} alt="logo" width={40} height={40} className="object-contain drop-shadow-sm" />
             </Link>
           </div>
 
